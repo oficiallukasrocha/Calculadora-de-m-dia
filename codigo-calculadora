@@ -1,0 +1,33 @@
+#incluide <stdio.h>
+
+int main(){
+float temp [3][2][7];
+int i,j,k;
+printf("--- Entrada de Temperaturas ---\\n");
+for (i = 0; i < 3; i++) {
+    for (j = 0; j < 2; j++) {
+        for (k = 0; k < 7; k++) {
+            printf("Digite a temp. da Cidade %d, Semana %d, Dia %d: ", i + 1, j + 1, k + 1);
+            scanf("%f", &temp[i][j][k]);
+        }
+    }
+    printf("\\n");
+}
+
+printf("\\n--- Media de Temperaturas por Cidade ---\\n");
+for (i = 0; i < 3; i++) {
+    float soma_cidade = 0.0;
+
+    for (j = 0; j < 2; j++) {
+        for (k = 0; k < 7; k++) {
+            soma_cidade += temp[i][j][k];
+        }
+    }
+
+    float media = soma_cidade / 14.0;
+    printf("A media de temperatura da Cidade %d foi: %.2f\\n", i + 1, media);
+}
+
+return 0;
+
+}
